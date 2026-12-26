@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence log | Why shared expenses stay open</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="in"><p class="site">Why shared expenses stay open</p><nav aria-label="Pages"><a href='index.html'>Findings</a><a href='questions.html'>Nine questions</a><a href='evidence.html'>Browse evidence</a><a href='reliability.html'>How reliable</a><a href='how.html'>How it works</a><a href='try.html'>Try it</a><a href='evidence-log.html' aria-current="page">Evidence log</a></nav></div></header>
+<main id="main"><h1>AI evidence log</h1><p>Independent student project. Not affiliated with any app named here.</p>
+<p><strong>Who did what</strong></p>
+<ul>
+<li><strong>The researcher</strong> chose the product, approved and changed the themes, labelled 30 test posts by hand, corrected the labelling rules, confirmed the scoring values, and ran the survey and interviews.</li>
+<li><strong>AI (Claude)</strong> suggested themes and scoring values, labelled the posts under those rules, drafted the text and interview notes, and wrote the code with the researcher's direction.</li>
+<li><strong>Python</strong> checked every quote and did all the counting.</li>
+</ul>
+<h2>1. Summary</h2>
+<ul>
+<li>Question: why shared expenses stay open even when everyone can see the balance and paying is easy. Product studied: Splitwise.</li>
+<li>Public posts show two strong problem areas: the free plan's daily limit stops people recording expenses, and people doubt or cannot follow the balance. Among problems with 10 or more posts in the random group, the paid plan ranks first (score 0.308) and doubted balances second (score 0.282). In 1,000 resamples the paid plan stays on top 605 times and doubted balances 395 times, so the top two are close.</li>
+<li>The 7-day goal starts when an expense is added. "Paid plan blocks recording" and "Adding people or expenses takes effort" happen before that, so they are mostly outside the goal. The strongest problem inside the goal is "Balance confusing or doubted". The final choice comes after the survey and interviews.</li>
+<li>"Paid outside the app" has the highest score (0.408) but only 8 posts in the random group, so it is "too few to rank".</li>
+<li>Public posts almost never say how long settling took: speed is stated in 1 of 236 relevant posts. Which reasons go with the 7-day target must come from the survey and interviews.</li>
+<li>Website: https://why-expenses-stay-open-site.vercel.app</li>
+</ul>
+<h2>2. Sources and number of posts at each step</h2>
+<p>App choice (Milestone 1): reviews marked by the script as about shared expenses: Splitwise 1,302, Google Pay 11, PhonePe 2. Public 1-2 star share: Splitwise 14.1%, Google Pay 5.6%, PhonePe 9.7%. The researcher chose Splitwise.</p>
+<p>Only reviews from 1 January 2024 are used. This left out 585 of 1,302 Splitwise reviews about shared expenses.</p>
+<div class='tw'><table><thead><tr><th scope='col'>source</th><th scope='col'>collected</th><th scope='col'>after date cut</th><th scope='col'>5 words or more</th><th scope='col'>cleaned</th><th scope='col'>kept</th></tr></thead><tbody>
+<tr><td>Play Store</td><td>12878</td><td>9028</td><td>7402</td><td>7398</td><td>4923</td></tr>
+<tr><td>YouTube (splitting)</td><td>1694</td><td>1694</td><td>810</td><td>803</td><td>325</td></tr>
+<tr><td>YouTube (lending)</td><td>1526</td><td>1526</td><td>1030</td><td>1019</td><td>439</td></tr>
+<tr><td>App Store</td><td>500</td><td>500</td><td>456</td><td>455</td><td>320</td></tr>
+<tr><td>Play Store (other app)</td><td>13</td><td>13</td><td>13</td><td>13</td><td>13</td></tr>
+<tr><td>Total</td><td>16611</td><td>12761</td><td>9711</td><td>9688</td><td>6020</td></tr>
+</tbody></table></div>
+<ul>
+<li>Word filter check: the AI read 100 posts the first filter removed; 6 of 100 were wrongly removed, so the filter was widened once. On a new 100, 2 of 100.</li>
+<li>YouTube splitting comments: the AI read all 803 cleaned comments without the filter; 204 were relevant. (An earlier random 50: 13 of 50.)</li>
+<li>YouTube lending comments were used only for feelings and behaviour, never to count.</li>
+<li>Google Pay extra evidence (never mixed into Splitwise counts): 2 of 100 filter-matched reviews read were about splitting; 11 of 48 YouTube comments. Direction only.</li>
+<li>Not covered: Reddit, closed forums, private chats. Four web pages were blocked and were not retried.</li>
+</ul>
+<p>Sample (Milestone 5): random Play Store group (26 per star), store posts about settling (60 confirmed of 97 read), and YouTube comments.</p>
+<h2>3. How the AI labelled posts, and what Python checked</h2>
+<ul>
+<li>The AI read every post and wrote one label with an exact quote of at most 25 words. No keyword rules. The labelling instructions are <code>prompts/label_v1.md</code> and <code>prompts/label_v2.md</code>.</li>
+<li><code>src/check_labels.py</code> checks every batch: one label per post, the quote is found word for word, every answer is on the allowed list, and the answers fit together.</li>
+<li>label_v1: 267 labels; 3 failed on the first try (2 quotes with accented or curly characters not copied correctly, 1 quote too long); all passed on the second try; 0 rejected.</li>
+<li>label_v2: 357 labels; 18 failed on the first try, all because the AI saved correct labels into the wrong batch file; all passed on the second try; 0 rejected.</li>
+<li>Both label sets are locked as read-only copies with a fingerprint (<code>data/labels/locked/</code>).</li>
+<li>Between v1 and v2, 71 of 267 posts changed at least one field (relevant 37, main reason 66, step 18).</li>
+<li>Final v2 sample: random group 130, settling group 60, YouTube 46 relevant posts. The YouTube group is below 60 because the pool ran out. "Other" is 2.5% of relevant posts.</li>
+</ul>
+<h2>4. The AI against itself and against the researcher</h2>
+<p>Blind copy of the AI on 30 random posts:</p>
+<div class='tw'><table><thead><tr><th scope='col'>field</th><th scope='col'>agreement</th></tr></thead><tbody>
+<tr><td>relevant</td><td>27 of 30</td></tr>
+<tr><td>voice</td><td>23 of 30</td></tr>
+<tr><td>group_type</td><td>28 of 30</td></tr>
+<tr><td>role</td><td>30 of 30</td></tr>
+<tr><td>stuck_step</td><td>21 of 30</td></tr>
+<tr><td>main_reason</td><td>23 of 30</td></tr>
+<tr><td>second_reason</td><td>29 of 30</td></tr>
+<tr><td>speed</td><td>30 of 30</td></tr>
+<tr><td>how_settled</td><td>30 of 30</td></tr>
+<tr><td>confidence</td><td>22 of 30</td></tr>
+</tbody></table></div>
+<p>Speed and how_settled agree only because both said "not stated" every time.</p>
+<p>The researcher (when the researcher said "not relevant", only that field is compared):</p>
+<div class='tw'><table><thead><tr><th scope='col'>field</th><th scope='col'>test 1: 20 posts, label v1</th><th scope='col'>test 2: 10 new posts, label v2</th></tr></thead><tbody>
+<tr><td>relevant</td><td>16 of 20</td><td>8 of 10</td></tr>
+<tr><td>main_reason</td><td>10 of 16</td><td>7 of 9</td></tr>
+<tr><td>stuck_step</td><td>5 of 16</td><td>5 of 9</td></tr>
+<tr><td>speed</td><td>16 of 16</td><td>9 of 9</td></tr>
+<tr><td>group_type</td><td>13 of 16</td><td>8 of 9</td></tr>
+<tr><td>blocks_settling</td><td>not in test 1</td><td>9 of 9</td></tr>
+</tbody></table></div>
+<ul>
+<li>Test 1 had 16 posts with at least one disagreement; test 2 had 6.</li>
+<li>Where the AI failed most: the step field, and relevance of short YouTube reactions. In test 2, the researcher marked two YouTube comments relevant that the AI marked not relevant, and chose "settled without trouble" or "recorded" where the AI chose "not stated".</li>
+<li>The step field is weak and is used for direction only.</li>
+</ul>
+<h2>5. Where the researcher corrected or rejected AI output</h2>
+<ol>
+<li>Counting: the AI wrote that about 150 older reviews would be left out. A review of the output found the mistake: it was really 585. The researcher approved the correction. Since then every number comes from Python.</li>
+<li>Relevance: four YouTube comments the AI marked relevant were judged not relevant, because they only react to a video. This became a rule in label_v2.</li>
+<li>Reason: a comment about paying back through rent was changed from "No agreement on how to split" to "Paid outside the app", marked uncertain.</li>
+<li>Reason: a post about withdrawal limits for money paid inside the app was changed from "Paid outside the app" to "Other".</li>
+<li>Codebook: the researcher merged three draft themes into one, dropped one with only 2 comments, and cut the steps to six.</li>
+</ol>
+<h2>6. How the two biases were handled</h2>
+<ul>
+<li>Unhappy people post more: the random group has 26 posts per star rating, weighted to the app's public rating mix:</li>
+</ul>
+<div class='tw'><table><thead><tr><th scope='col'>star</th><th scope='col'>public share %</th><th scope='col'>sample share %</th></tr></thead><tbody>
+<tr><td>1</td><td>12.7</td><td>20</td></tr>
+<tr><td>2</td><td>1.4</td><td>20</td></tr>
+<tr><td>3</td><td>2.4</td><td>20</td></tr>
+<tr><td>4</td><td>13.7</td><td>20</td></tr>
+<tr><td>5</td><td>69.8</td><td>20</td></tr>
+</tbody></table></div>
+<ul>
+<li>Groups that settle quietly leave no trace: quick-settling reasons are shown separately and not ranked. Only 12 posts say money was settled without delay, and 9 show a problem that delays or stops settling. Questions for the survey and interviews are in <code>data/results/m8_survey_questions.csv</code>.</li>
+</ul>
+<h2>7. Ranking</h2>
+<div class='tw'><table><thead><tr><th scope='col'>reason</th><th scope='col'>posts (random group)</th><th scope='col'>weighted share %</th><th scope='col'>close to settling (1-3)</th><th scope='col'>product can change it (1-3)</th><th scope='col'>score</th></tr></thead><tbody>
+<tr><td>1 Paid plan blocks recording</td><td>59</td><td>15.4</td><td>1</td><td>2</td><td>0.308</td></tr>
+<tr><td>3 Balance confusing or doubted</td><td>15</td><td>4.7</td><td>2</td><td>3</td><td>0.282</td></tr>
+<tr><td>12 Adding people or expenses takes effort</td><td>10</td><td>3.1</td><td>1</td><td>3</td><td>0.093</td></tr>
+</tbody></table></div>
+<p>The 1-3 values were suggested by the AI and confirmed by the researcher. Note: the 7-day goal starts when an expense is added; the paid plan and adding effort happen before that, so they are mostly outside the goal, and the strongest problem inside it is "Balance confusing or doubted". Groups B and C and blocks_settling are shown beside the score but not multiplied.</p>
+<p>Sensitivity (leave one part out):</p>
+<div class='tw'><table><thead><tr><th scope='col'>version</th><th scope='col'>top reason</th></tr></thead><tbody>
+<tr><td>full score</td><td>1 Paid plan blocks recording</td></tr>
+<tr><td>without how common</td><td>3 Balance confusing or doubted</td></tr>
+<tr><td>without closeness</td><td>1 Paid plan blocks recording</td></tr>
+<tr><td>without changeable</td><td>1 Paid plan blocks recording</td></tr>
+</tbody></table></div>
+<h2>8. The nine questions (strength)</h2>
+<div class='tw'><table><thead><tr><th scope='col'>question</th><th scope='col'>strength</th><th scope='col'>posts behind it</th></tr></thead><tbody>
+<tr><td>1. Why do people add shared expenses to an app, and what do they expect to happen next?</td><td>partial</td><td>48 posts about easy settling; 48 trip posts</td></tr>
+<tr><td>2. What happens between an expense being added and being settled?</td><td>partial</td><td>155 posts with a step named (of 236)</td></tr>
+<tr><td>3. Why do some expenses settle in days and others stay open for months?</td><td>weak</td><td>9 posts block settling; 12 do not; 1 states speed</td></tr>
+<tr><td>4. How do people settle in practice, and what do they do afterwards?</td><td>weak</td><td>10 posts state how; 14 posts about paying outside the app</td></tr>
+<tr><td>5. Who tends to pay first, who settles last, and how do they describe their role?</td><td>weak</td><td>14 posts with a role</td></tr>
+<tr><td>6. What do people check, trust or doubt about the balances they see?</td><td>strong</td><td>36 posts (15 random reviews, 18 reviews about settling, 3 YouTube comments); 29 name the doubt</td></tr>
+<tr><td>7. What do people say to each other, outside the app, about money owed?</td><td>weak</td><td>10 + 10 + 6 posts</td></tr>
+<tr><td>8. How does this differ by group type, group size and amount?</td><td>weak</td><td>98 posts with a group type</td></tr>
+<tr><td>9. What unmet needs come up again and again?</td><td>partial</td><td>56 posts with an unmet need</td></tr>
+</tbody></table></div>
+<h2>9. What was tried and did not work</h2>
+<ul>
+<li>Speed of settling: almost never stated in public posts, so it was dropped from the score.</li>
+<li>blocks_settling as the delay measure: only 9 posts say yes, too few to multiply into the score.</li>
+<li>Blog and forum posts: four pages were blocked; none used.</li>
+<li>Manual posts from Reddit and other sites: skipped for time.</li>
+<li>Keeping 60 YouTube posts under the stricter relevance rule: the pool ran out at 46.</li>
+</ul>
+<h2>10. Survey (still open)</h2>
+<ul>
+<li>Replies: 8. Shared an expense in the last 3 months: 7. Only these are counted.</li>
+<li>Fully paid within 7 days (quick): 4. After more than 7 days, or still not fully paid (slower): 3.</li>
+<li>Used Splitwise in the last 3 months: 5 of 7.</li>
+</ul>
+<div class='tw'><table><thead><tr><th scope='col'>answer</th><th scope='col'>quick (4)</th><th scope='col'>slower (3)</th></tr></thead><tbody>
+<tr><td>Asked someone what an expense was for</td><td>1</td><td>3</td></tr>
+<tr><td>Compared the balance with their own payments or notes</td><td>1</td><td>2</td></tr>
+<tr><td>Paid or asked straight away</td><td>3</td><td>0</td></tr>
+<tr><td>Someone was not sure the amount was right</td><td>2</td><td>2</td></tr>
+<tr><td>Someone was waiting for others to pay first</td><td>1</td><td>1</td></tr>
+<tr><td>Group of 5 to 7 people</td><td>0</td><td>2</td></tr>
+<tr><td>Tracked this expense on Splitwise</td><td>2</td><td>2</td></tr>
+</tbody></table></div>
+<ul>
+<li>The form was shared in groups the researcher belongs to, so this is not a random sample.</li>
+<li>With so few replies this is an early sign, not proof. It does not show what caused the delay.</li>
+<li>The form did not collect names, email addresses, phone numbers, UPI IDs or bank details.</li>
+</ul>
+<h2>11. Interviews (in progress)</h2>
+<ul>
+<li>Done so far: 1 of a planned 5 to 6. More are being arranged.</li>
+<li>People are shown as P1, P2 and so on. Names and payment details are not kept.</li>
+<li>The researcher held each call. A speech tool turned it into text, and AI drafted the notes from that text.</li>
+</ul>
+<div class='tw'><table><thead><tr><th scope='col'>person</th><th scope='col'>usually settles</th><th scope='col'>expense discussed</th><th scope='col'>group size</th><th scope='col'>tracked on</th><th scope='col'>time to settle</th></tr></thead><tbody>
+<tr><td>P1</td><td>quickly</td><td>shopping with a friend</td><td>2</td><td>Google Pay split</td><td>minutes to a couple of hours</td></tr>
+</tbody></table></div>
+<ul>
+<li>P1, why it was quick: he already knew the exact amount and did not need to check it. The request, the payment and the paid mark were in one app.</li>
+<li>P1, when he is owed: he waits, and asks only when he needs the money. Asking directly is uncomfortable for him.</li>
+<li>Limits of P1: the expense was not on Splitwise, and he had no slow case to describe.</li>
+</ul>
+<h2>12. Limits</h2>
+<ul>
+<li>Public posts over-represent complaints and app reviews; private talk about money is not visible.</li>
+<li>Store reviews are English only; Hindi and Hinglish appear only in YouTube comments.</li>
+<li>Group size and amount were not labelled and cannot be compared.</li>
+<li>The labels are by one AI, checked on 30 + 30 posts; the step field is weak.</li>
+<li>Public posts do not measure settling within 7 days. The survey and interviews ask about it, but with small numbers.</li>
+</ul></main>
+<footer><div class="in"><p>Independent student project. Not affiliated with any app named here.</p></div></footer>
+</body></html>

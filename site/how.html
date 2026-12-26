@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Why shared expenses stay open</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="in"><p class="site">Why shared expenses stay open</p><nav aria-label="Pages"><a href='index.html'>Findings</a><a href='questions.html'>Nine questions</a><a href='evidence.html'>Browse evidence</a><a href='reliability.html'>How reliable</a><a href='how.html' aria-current="page">How it works</a><a href='try.html'>Try it</a><a href='evidence-log.html'>Evidence log</a></nav></div></header>
+<main id="main"><h1>How it works</h1><ol><li>Collect public posts: Splitwise reviews from the Play Store and App Store (India), and YouTube comments through the official YouTube Data API.</li>
+<li>Clean: keep posts from 2024, remove duplicates and posts under 5 words, hide emails, phone numbers and UPI IDs. Never store usernames.</li>
+<li>Sample 250 relevant posts in three groups: random Play Store reviews (26 per star), store reviews about settling, and YouTube comments.</li>
+<li>The AI reads every post and writes one label with an exact quote. No keyword rules.</li>
+<li>Python checks each label: one per post, the quote is found word for word, every answer is allowed, the answers fit together.</li>
+<li>The AI labels 30 posts a second time without seeing its first answers, and the researcher labels 30 posts by hand; Python measures agreement.</li>
+<li>The researcher corrects the rules; every post is labelled again with the revised rules.</li>
+<li>Python weights for rating bias, scores, ranks and tests the ranking.</li></ol>
+<h2>Sources</h2><div class='tw'><table><thead><tr><th scope='col'>Source</th><th scope='col'>Collected</th><th scope='col'>From 2024</th><th scope='col'>5+ words</th><th scope='col'>Cleaned</th><th scope='col'>Kept by word filter</th></tr></thead><tbody><tr><td>Play Store</td><td>12878</td><td>9028</td><td>7402</td><td>7398</td><td>4923</td></tr><tr><td>YouTube (splitting)</td><td>1694</td><td>1694</td><td>810</td><td>803</td><td>325</td></tr><tr><td>YouTube (lending)</td><td>1526</td><td>1526</td><td>1030</td><td>1019</td><td>439</td></tr><tr><td>App Store</td><td>500</td><td>500</td><td>456</td><td>455</td><td>320</td></tr><tr><td>Play Store (other app)</td><td>13</td><td>13</td><td>13</td><td>13</td><td>13</td></tr><tr><td>Total</td><td>16611</td><td>12761</td><td>9711</td><td>9688</td><td>6020</td></tr></tbody></table></div>
+<p>YouTube lending comments were used only to understand feelings, never to count. Reddit and closed forums were not used. Four web pages could not be opened (blocked), so no blog text was used.</p>
+<h2>Who did what</h2>
+<ul><li><strong>The researcher</strong> chose the product, approved and changed the themes, labelled 30 test posts by hand, corrected the labelling rules, confirmed the scoring values, and ran the survey and interviews.</li>
+<li><strong>AI (Claude)</strong> suggested themes, labelled the posts under those rules, and helped write the code and text.</li>
+<li><strong>Python</strong> checked every quote and did all the counting.</li></ul>
+<p>The website shows saved results. It does not run any AI.</p></main>
+<footer><div class="in"><p>Independent student project. Not affiliated with any app named here.</p></div></footer>
+</body></html>

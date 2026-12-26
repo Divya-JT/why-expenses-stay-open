@@ -1,0 +1,15 @@
+# private or large
+.env
+.venv/
+data/
+*.zip
+# old files, kept on the laptop only
+_archive/
+# working notes, kept on the laptop only
+CLAUDE.md
+MASTER_PROMPT.md
+PROGRESS.md
+.claude/
+# python
+__pycache__/
+*.pyc
